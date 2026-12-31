@@ -1,11 +1,6 @@
 name: Publish
 
-on:
-  push:
-  pull_request:
-  release:
-    types: [published]
-
+on: workflow_dispatch
 jobs:
   npm:
     runs-on: ubuntu-latest
