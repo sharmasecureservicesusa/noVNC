@@ -11,7 +11,7 @@
 #   "vnc": "localhost:5902"
 #}
 #}
-snapctl get services | jq -c '.[]' | while read service; do # for each service the user sepcified..
+snapctl get services | jq -c '.[]' | while read service; do # for each service the user specified..
     # get the important data for the service (listen port, VNC host:port)
     listen_port="$(echo $service | jq --raw-output '.listen')"
     vnc_host_port="$(echo $service | jq --raw-output '.vnc')" # --raw-output removes any quotation marks from the output
@@ -24,6 +24,6 @@ snapctl get services | jq -c '.[]' | while read service; do # for each service t
         echo "novnc: not starting service ${service} with listen_port ${listen_port} and vnc_host_port ${vnc_host_port}"
     else
         # start (and fork with '&') the service using the specified listen port and VNC host:port
-        $SNAP/launch.sh --listen $listen_port --vnc $vnc_host_port &
+        $SNAP/novnc_proxy --listen $listen_port --vnc $vnc_host_port &
     fi
 done
